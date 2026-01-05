@@ -1,0 +1,13 @@
+.github/workflows/publish.yml
+.gitignore
+LICENSE
+README.md
+__init__.py
+assets/fonts/DMSans-VariableFont_opsz,wght.ttf
+assets/images/demo_moving_watermark.webp
+assets/images/demo_video.webp
+assets/images/example.png
+kimara_ai_advanced_watermarks.py
+pyproject.toml
+requirements.txt
+utils.py

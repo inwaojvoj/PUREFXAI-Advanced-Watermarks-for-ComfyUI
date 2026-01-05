@@ -1,0 +1,268 @@
+{
+    "last_node_id": 7,
+    "last_link_id": 6,
+    "nodes": [
+        {
+            "id": 1,
+            "type": "VHS_LoadVideo",
+            "pos": [
+                50,
+                100
+            ],
+            "size": {
+                "0": 300,
+                "1": 250
+            },
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "outputs": [
+                {
+                    "name": "IMAGE",
+                    "type": "IMAGE",
+                    "links": [
+                        1
+                    ]
+                },
+                {
+                    "name": "frame_count",
+                    "type": "INT",
+                    "links": null
+                },
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "links": null
+                },
+                {
+                    "name": "video_info",
+                    "type": "VHS_VIDEOINFO",
+                    "links": null
+                }
+            ],
+            "properties": {},
+            "widgets_values": {
+                "video": "input.mp4",
+                "force_rate": 0,
+                "force_size": "Disabled"
+            }
+        },
+        {
+            "id": 2,
+            "type": "PUREFXAILogoLoader",
+            "pos": [
+                50,
+                400
+            ],
+            "size": {
+                "0": 300,
+                "1": 120
+            },
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "outputs": [
+                {
+                    "name": "logo",
+                    "type": "IMAGE",
+                    "links": [
+                        2
+                    ]
+                }
+            ],
+            "properties": {},
+            "widgets_values": [
+                "none",
+                80
+            ]
+        },
+        {
+            "id": 3,
+            "type": "PUREFXAIWatermarker",
+            "pos": [
+                400,
+                50
+            ],
+            "size": {
+                "0": 400,
+                "1": 700
+            },
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "image",
+                    "type": "IMAGE",
+                    "link": 1
+                },
+                {
+                    "name": "logo_image",
+                    "type": "IMAGE",
+                    "link": 2
+                },
+                {
+                    "name": "mask",
+                    "type": "MASK",
+                    "link": null
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "images",
+                    "type": "IMAGE",
+                    "links": [
+                        3
+                    ]
+                }
+            ],
+            "properties": {},
+            "widgets_values": [
+                "PUREFXAI",
+                "default",
+                36,
+                "#00FFFF",
+                0.6,
+                "neon",
+                "#000000",
+                2,
+                80,
+                0.7,
+                "center",
+                "bottom",
+                0,
+                30,
+                0,
+                true,
+                5,
+                "horizontal"
+            ]
+        },
+        {
+            "id": 4,
+            "type": "VHS_VideoCombine",
+            "pos": [
+                850,
+                100
+            ],
+            "size": {
+                "0": 300,
+                "1": 350
+            },
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+                {
+                    "name": "images",
+                    "type": "IMAGE",
+                    "link": 3
+                },
+                {
+                    "name": "audio",
+                    "type": "AUDIO",
+                    "link": null
+                }
+            ],
+            "properties": {},
+            "widgets_values": {
+                "frame_rate": 30,
+                "filename_prefix": "PUREFXAI_video",
+                "format": "video/h264-mp4"
+            }
+        },
+        {
+            "id": 5,
+            "type": "Note",
+            "pos": [
+                50,
+                570
+            ],
+            "size": {
+                "0": 300,
+                "1": 220
+            },
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "properties": {},
+            "widgets_values": [
+                "🎬 VIDEO WORKFLOW\n\n⚡ move_watermark: TRUE\n📏 move_watermark_step: 5\n\n🎯 Movement Directions:\n- horizontal (L→R)\n- vertical (T→B)\n- diagonal\n- bounce (back & forth)\n\n💡 Tips:\n- step 3-10: slow\n- step 10-30: medium\n- step 30+: fast"
+            ],
+            "color": "#232",
+            "bgcolor": "#353"
+        },
+        {
+            "id": 6,
+            "type": "Note",
+            "pos": [
+                850,
+                500
+            ],
+            "size": {
+                "0": 300,
+                "1": 150
+            },
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "properties": {},
+            "widgets_values": [
+                "💝 Donate (BEP20):\n0x920deab53daf94ca2030ad5ceec2265bf5686941\n\n🔤 Free Fonts:\nhttps://f0nt.com"
+            ],
+            "color": "#322",
+            "bgcolor": "#433"
+        },
+        {
+            "id": 7,
+            "type": "Note",
+            "pos": [
+                400,
+                780
+            ],
+            "size": {
+                "0": 400,
+                "1": 100
+            },
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "properties": {},
+            "widgets_values": [
+                "⚠️ Requires VHS Video nodes!\nInstall via ComfyUI Manager: VideoHelperSuite"
+            ],
+            "color": "#432",
+            "bgcolor": "#543"
+        }
+    ],
+    "links": [
+        [
+            1,
+            1,
+            0,
+            3,
+            0,
+            "IMAGE"
+        ],
+        [
+            2,
+            2,
+            0,
+            3,
+            1,
+            "IMAGE"
+        ],
+        [
+            3,
+            3,
+            0,
+            4,
+            0,
+            "IMAGE"
+        ]
+    ],
+    "groups": [],
+    "config": {},
+    "extra": {},
+    "version": 0.4
+}
